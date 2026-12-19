@@ -6,7 +6,7 @@ import apiRequest from "../services/api";
 
 function AuthContextProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<UserI | null>(null);
-  const [loading, setLoading] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(true);
   async function getMe(): Promise<void> {
     try {
       setLoading(true);

@@ -31,7 +31,7 @@ function MonthlyReport({
   loading,
 }: MonthlyReportProps) {
   const inputClass =
-    "w-full rounded-xl border border-[#e5eae3] bg-[#fafbf9] px-4 py-3 text-sm text-[#29352c] outline-none transition focus:border-[#294b3a]";
+    "w-full min-w-0 rounded-xl border border-[#e5eae3] bg-[#fafbf9] px-3 py-3 text-sm text-[#29352c] outline-none transition focus:border-[#294b3a] sm:px-4";
 
   return (
     <form
@@ -39,9 +39,9 @@ function MonthlyReport({
         e.preventDefault();
         onGenerate();
       }}
-      className="grid grid-cols-1 gap-4 sm:grid-cols-3"
+      className="grid w-full min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
     >
-      <div>
+      <div className="min-w-0">
         <label
           htmlFor="report-month"
           className="mb-2 block text-sm font-semibold text-[#39463c]"
@@ -63,7 +63,7 @@ function MonthlyReport({
         </select>
       </div>
 
-      <div>
+      <div className="min-w-0">
         <label
           htmlFor="report-year"
           className="mb-2 block text-sm font-semibold text-[#39463c]"
@@ -82,7 +82,7 @@ function MonthlyReport({
         />
       </div>
 
-      <div className="flex items-end">
+      <div className="flex min-w-0 items-end sm:col-span-2 lg:col-span-1">
         <button
           type="submit"
           disabled={loading || !year || Number(year) < 2000}

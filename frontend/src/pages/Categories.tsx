@@ -101,6 +101,8 @@ function Categories() {
   async function handleCategorySubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
+    if (submitting) return;
+
     try {
       setSubmitting(true);
       setFormError(null);
@@ -139,7 +141,7 @@ function Categories() {
 
   // Delete Category
   async function handleDeleteCategory() {
-    if (!deletingCategory) return;
+    if (!deletingCategory || deleting) return;
 
     try {
       setDeleting(true);
@@ -181,20 +183,20 @@ function Categories() {
   ).length;
 
   const inputClass =
-    "w-full rounded-xl border border-[#e5eae3] bg-[#fafbf9] px-4 py-3 text-sm text-[#29352c] outline-none transition placeholder:text-[#a1aaa2] focus:border-[#294b3a] focus:ring-2 focus:ring-[#294b3a]/10";
+    "w-full min-w-0 rounded-xl border border-[#e5eae3] bg-[#fafbf9] px-3 py-3 text-sm text-[#29352c] outline-none transition placeholder:text-[#a1aaa2] focus:border-[#294b3a] focus:ring-2 focus:ring-[#294b3a]/10 sm:px-4";
 
   const labelClass = "mb-2 block text-sm font-semibold text-[#39463c]";
 
   return (
-    <div className="min-h-screen bg-[#f7f8f5] md:flex">
+    <div className="flex min-h-screen w-full flex-col bg-[#f7f8f5] lg:flex-row">
       <Sidebar />
 
-      <main className="min-w-0 flex-1 px-5 py-7 sm:px-8 lg:px-10 lg:py-9">
+      <main className="w-full min-w-0 flex-1 px-4 py-5 sm:px-6 sm:py-7 lg:px-10 lg:py-9">
         <Header />
 
         {/* Page Heading */}
-        <section className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <div>
+        <section className="mb-6 flex flex-col justify-between gap-4 sm:mb-8 sm:flex-row sm:items-center">
+          <div className="min-w-0">
             <p className="text-xs font-semibold tracking-[0.15em] text-[#89938b]">
               MONEY MANAGEMENT
             </p>
@@ -211,7 +213,7 @@ function Categories() {
           <button
             type="button"
             onClick={openAddModal}
-            className="flex items-center justify-center gap-2 rounded-xl bg-[#294b3a] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#203c2e]"
+            className="flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#294b3a] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#203c2e] sm:w-fit"
           >
             <span className="text-lg leading-none">+</span>
             Add Category
@@ -219,8 +221,9 @@ function Categories() {
         </section>
 
         {/* Category Summary */}
-        <section className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="rounded-2xl border border-[#e9ede7] bg-white p-5">
+        <section className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+          {/* Income Categories */}
+          <div className="rounded-2xl border border-[#e9ede7] bg-white p-4 sm:p-5">
             <p className="text-sm font-medium text-[#89938b]">
               Income Categories
             </p>
@@ -230,7 +233,8 @@ function Categories() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#e9ede7] bg-white p-5">
+          {/* Expense Categories */}
+          <div className="rounded-2xl border border-[#e9ede7] bg-white p-4 sm:p-5">
             <p className="text-sm font-medium text-[#89938b]">
               Expense Categories
             </p>
@@ -242,10 +246,10 @@ function Categories() {
         </section>
 
         {/* Categories Table */}
-        <section className="overflow-hidden rounded-2xl border border-[#e9ede7] bg-white">
+        <section className="min-w-0 overflow-hidden rounded-2xl border border-[#e9ede7] bg-white">
           {/* Table Header */}
-          <div className="flex flex-col justify-between gap-2 border-b border-[#edf0eb] px-5 py-5 sm:flex-row sm:items-center sm:px-6">
-            <div>
+          <div className="flex flex-col justify-between gap-3 border-b border-[#edf0eb] px-4 py-4 sm:flex-row sm:items-center sm:px-6 sm:py-5">
+            <div className="min-w-0">
               <h2 className="font-semibold text-[#29352c]">All Categories</h2>
 
               <p className="mt-1 text-xs text-[#929b92]">
@@ -253,13 +257,13 @@ function Categories() {
               </p>
             </div>
 
-            <span className="w-fit rounded-full bg-[#eaf0e9] px-3 py-1 text-xs font-semibold text-[#294b3a]">
+            <span className="w-fit shrink-0 rounded-full bg-[#eaf0e9] px-3 py-1 text-xs font-semibold text-[#294b3a]">
               {filteredCategories.length} Categories
             </span>
           </div>
 
           {/* Search and Filter */}
-          <div className="grid grid-cols-1 gap-3 border-b border-[#edf0eb] p-5 sm:grid-cols-2">
+          <div className="grid min-w-0 grid-cols-1 gap-3 border-b border-[#edf0eb] p-4 sm:grid-cols-2 sm:p-5">
             <input
               type="text"
               placeholder="Search categories..."
@@ -280,13 +284,19 @@ function Categories() {
           </div>
 
           {/* Categories Table */}
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[150] text-left">
+          <div className="w-full max-w-full overflow-x-auto overscroll-x-contain">
+            <table className="w-full min-w-[520px] text-left">
               <thead className="bg-[#fafbf9]">
                 <tr className="border-b border-[#edf0eb] text-[11px] font-semibold uppercase tracking-wider text-[#929b92]">
-                  <th className="px-6 py-4">Category Name</th>
-                  <th className="px-6 py-4">Type</th>
-                  <th className="px-6 py-4 text-center">Actions</th>
+                  <th className="whitespace-nowrap px-5 py-4 sm:px-6">
+                    Category Name
+                  </th>
+
+                  <th className="whitespace-nowrap px-5 py-4 sm:px-6">Type</th>
+
+                  <th className="whitespace-nowrap px-5 py-4 text-center sm:px-6">
+                    Actions
+                  </th>
                 </tr>
               </thead>
 
@@ -326,19 +336,19 @@ function Categories() {
                       key={item._id}
                       className="border-b border-[#edf0eb] transition hover:bg-[#fafbf9]"
                     >
-                      <td className="px-6 py-5">
-                        <div className="flex items-center gap-3">
-                          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f0f2ed] text-lg text-[#294b3a]">
+                      <td className="px-5 py-4 sm:px-6 sm:py-5">
+                        <div className="flex min-w-0 items-center gap-3">
+                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#f0f2ed] text-lg text-[#294b3a] sm:h-10 sm:w-10">
                             {item.type === "income" ? "↙" : "↗"}
                           </div>
 
-                          <p className="text-sm font-semibold text-[#29352c]">
+                          <p className="truncate text-sm font-semibold text-[#29352c]">
                             {item.name}
                           </p>
                         </div>
                       </td>
 
-                      <td className="px-6 py-5">
+                      <td className="whitespace-nowrap px-5 py-4 sm:px-6 sm:py-5">
                         <span
                           className={`rounded-full px-3 py-1.5 text-xs font-semibold capitalize ${
                             item.type === "income" ?
@@ -350,7 +360,7 @@ function Categories() {
                         </span>
                       </td>
 
-                      <td className="px-6 py-5">
+                      <td className="whitespace-nowrap px-5 py-4 sm:px-6 sm:py-5">
                         <div className="flex items-center justify-center gap-2">
                           <button
                             type="button"
@@ -380,7 +390,7 @@ function Categories() {
           </div>
 
           {/* Table Footer */}
-          <div className="flex items-center justify-between border-t border-[#edf0eb] px-5 py-4 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#edf0eb] px-4 py-4 sm:px-6">
             <p className="text-xs text-[#929b92]">
               Showing {filteredCategories.length} categories
             </p>
@@ -392,22 +402,22 @@ function Categories() {
         {/* Add / Edit Category Modal */}
         {isModalOpen && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#17251d]/50 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#17251d]/50 p-3 backdrop-blur-sm sm:p-4"
             onClick={closeFormModal}
           >
             <div
               role="dialog"
               aria-modal="true"
               aria-labelledby="category-modal-title"
-              className="w-full max-w-md rounded-2xl border border-[#e9ede7] bg-white shadow-2xl"
+              className="flex max-h-[calc(100dvh-1.5rem)] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-[#e9ede7] bg-white shadow-2xl sm:max-h-[90dvh]"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Header */}
-              <div className="flex items-center justify-between border-b border-[#edf0eb] px-6 py-5">
-                <div>
+              <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#edf0eb] px-4 py-4 sm:px-6 sm:py-5">
+                <div className="min-w-0">
                   <h2
                     id="category-modal-title"
-                    className="text-xl font-bold text-[#202c25]"
+                    className="text-lg font-bold text-[#202c25] sm:text-xl"
                   >
                     {editingCategory ? "Edit Category" : "Add Category"}
                   </h2>
@@ -422,15 +432,18 @@ function Categories() {
                   onClick={closeFormModal}
                   aria-label="Close modal"
                   disabled={submitting}
-                  className="flex h-9 w-9 items-center justify-center rounded-xl text-xl text-[#89938b] transition hover:bg-[#f0f2ed] disabled:opacity-50"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xl text-[#89938b] transition hover:bg-[#f0f2ed] disabled:opacity-50"
                 >
                   ×
                 </button>
               </div>
 
               {/* Form */}
-              <form onSubmit={handleCategorySubmit} className="p-6">
-                <div className="space-y-5">
+              <form
+                onSubmit={handleCategorySubmit}
+                className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6"
+              >
+                <div className="space-y-4 sm:space-y-5">
                   <div>
                     <label htmlFor="category-name" className={labelClass}>
                       Category Name
@@ -465,18 +478,18 @@ function Categories() {
                 </div>
 
                 {formError && (
-                  <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
+                  <p className="mt-4 break-words rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
                     {formError}
                   </p>
                 )}
 
                 {/* Form Actions */}
-                <div className="mt-7 flex flex-col-reverse gap-3 border-t border-[#edf0eb] pt-5 sm:flex-row sm:justify-end">
+                <div className="mt-6 flex flex-col-reverse gap-3 border-t border-[#edf0eb] pt-5 sm:mt-7 sm:flex-row sm:justify-end">
                   <button
                     type="button"
                     onClick={closeFormModal}
                     disabled={submitting}
-                    className="rounded-xl border border-[#e5eae3] px-5 py-3 text-sm font-semibold text-[#56645a] transition hover:bg-[#f0f2ed] disabled:opacity-50"
+                    className="w-full rounded-xl border border-[#e5eae3] px-5 py-3 text-sm font-semibold text-[#56645a] transition hover:bg-[#f0f2ed] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                   >
                     Cancel
                   </button>
@@ -484,7 +497,7 @@ function Categories() {
                   <button
                     type="submit"
                     disabled={submitting || !name.trim()}
-                    className="rounded-xl bg-[#294b3a] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#203c2e] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="w-full rounded-xl bg-[#294b3a] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#203c2e] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                   >
                     {submitting ?
                       "Saving..."
@@ -501,7 +514,7 @@ function Categories() {
         {/* Delete Confirmation Modal */}
         {deletingCategory && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#17251d]/50 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#17251d]/50 p-3 backdrop-blur-sm sm:p-4"
             onClick={() => {
               if (!deleting) setDeletingCategory(null);
             }}
@@ -510,21 +523,21 @@ function Categories() {
               role="alertdialog"
               aria-modal="true"
               aria-labelledby="delete-category-title"
-              className="w-full max-w-md rounded-2xl border border-[#e9ede7] bg-white p-6 shadow-2xl"
+              className="max-h-[calc(100dvh-1.5rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-[#e9ede7] bg-white p-4 shadow-2xl sm:max-h-[90dvh] sm:p-6"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-2xl text-red-500">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-50 text-2xl text-red-500 sm:h-12 sm:w-12">
                 ×
               </div>
 
               <h2
                 id="delete-category-title"
-                className="mt-5 text-lg font-bold text-[#202c25]"
+                className="mt-4 text-lg font-bold text-[#202c25] sm:mt-5"
               >
                 Delete Category?
               </h2>
 
-              <p className="mt-2 text-sm leading-6 text-[#89938b]">
+              <p className="mt-2 break-words text-sm leading-6 text-[#89938b]">
                 Are you sure you want to delete{" "}
                 <span className="font-semibold text-[#39463c]">
                   {deletingCategory.name}
@@ -533,17 +546,17 @@ function Categories() {
               </p>
 
               {deleteError && (
-                <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
+                <p className="mt-4 break-words rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
                   {deleteError}
                 </p>
               )}
 
-              <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+              <div className="mt-5 flex flex-col-reverse gap-3 border-t border-[#edf0eb] pt-5 sm:mt-6 sm:flex-row sm:justify-end">
                 <button
                   type="button"
                   onClick={() => setDeletingCategory(null)}
                   disabled={deleting}
-                  className="rounded-xl border border-[#e5eae3] px-5 py-3 text-sm font-semibold text-[#56645a] transition hover:bg-[#f0f2ed] disabled:opacity-50"
+                  className="w-full rounded-xl border border-[#e5eae3] px-5 py-3 text-sm font-semibold text-[#56645a] transition hover:bg-[#f0f2ed] disabled:opacity-50 sm:w-auto"
                 >
                   Cancel
                 </button>
@@ -552,7 +565,7 @@ function Categories() {
                   type="button"
                   onClick={handleDeleteCategory}
                   disabled={deleting}
-                  className="rounded-xl bg-red-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="w-full rounded-xl bg-red-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                 >
                   {deleting ? "Deleting..." : "Delete Category"}
                 </button>

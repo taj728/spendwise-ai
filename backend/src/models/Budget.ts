@@ -17,6 +17,7 @@ const BudgetSchema = new Schema<IBudget>(
     category: {
       type: mongoose.Types.ObjectId,
       required: true,
+      ref: "Category",
     },
     amount: {
       type: Number,

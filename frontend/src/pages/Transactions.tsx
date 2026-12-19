@@ -150,7 +150,6 @@ function Transactions() {
 
       await apiRequest(`/transactions/${id}`, "DELETE");
 
-      // Refresh the transaction list after deletion
       setRefreshKey((prev) => prev + 1);
     } finally {
       setDeleting(false);
@@ -165,15 +164,15 @@ function Transactions() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f7f8f5] md:flex">
+    <div className="flex min-h-screen w-full flex-col bg-[#f7f8f5] lg:flex-row">
       <Sidebar />
 
-      <main className="min-w-0 flex-1 px-5 py-7 sm:px-8 lg:px-10 lg:py-9">
+      <main className="w-full min-w-0 flex-1 px-4 py-5 sm:px-6 sm:py-7 lg:px-10 lg:py-9">
         <Header />
 
         {/* Page Heading */}
-        <section className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <div>
+        <section className="mb-6 flex flex-col justify-between gap-4 sm:mb-8 sm:flex-row sm:items-center">
+          <div className="min-w-0">
             <p className="text-xs font-semibold tracking-[0.15em] text-[#89938b]">
               MONEY MANAGEMENT
             </p>
@@ -190,7 +189,7 @@ function Transactions() {
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="flex items-center justify-center gap-2 rounded-xl bg-[#294b3a] px-5 py-3 text-sm font-semibold text-white shadow-sm transition duration-200 hover:bg-[#203c2e]"
+            className="flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#294b3a] px-5 py-3 text-sm font-semibold text-white shadow-sm transition duration-200 hover:bg-[#203c2e] sm:w-fit"
           >
             <span className="text-lg leading-none">+</span>
             Add Transaction
@@ -198,10 +197,10 @@ function Transactions() {
         </section>
 
         {/* Transactions Table */}
-        <section className="overflow-hidden rounded-2xl border border-[#e9ede7] bg-white">
+        <section className="min-w-0 overflow-hidden rounded-2xl border border-[#e9ede7] bg-white">
           {/* Table Header */}
-          <div className="flex flex-col justify-between gap-2 border-b border-[#edf0eb] px-5 py-5 sm:flex-row sm:items-center sm:px-6">
-            <div>
+          <div className="flex flex-col justify-between gap-3 border-b border-[#edf0eb] px-4 py-4 sm:flex-row sm:items-center sm:px-6 sm:py-5">
+            <div className="min-w-0">
               <h2 className="font-semibold text-[#29352c]">All Transactions</h2>
 
               <p className="mt-1 text-xs text-[#929b92]">
@@ -209,25 +208,25 @@ function Transactions() {
               </p>
             </div>
 
-            <span className="w-fit rounded-full bg-[#eaf0e9] px-3 py-1 text-xs font-semibold text-[#294b3a]">
+            <span className="w-fit shrink-0 rounded-full bg-[#eaf0e9] px-3 py-1 text-xs font-semibold text-[#294b3a]">
               {transactions.length} Transactions
             </span>
           </div>
 
           {/* Search and Filters */}
-          <div className="grid grid-cols-1 gap-3 border-b border-[#edf0eb] p-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 border-b border-[#edf0eb] p-4 sm:grid-cols-2 sm:p-5 xl:grid-cols-4">
             <input
               type="text"
               placeholder="Search by title..."
               value={keyword}
               onChange={(e) => setKeyword(e.target.value)}
-              className="rounded-xl border border-[#e5eae3] bg-[#fafbf9] px-4 py-3 text-sm text-[#29352c] outline-none transition focus:border-[#294b3a] focus:ring-2 focus:ring-[#294b3a]/10"
+              className="min-w-0 w-full rounded-xl border border-[#e5eae3] bg-[#fafbf9] px-4 py-3 text-sm text-[#29352c] outline-none transition focus:border-[#294b3a] focus:ring-2 focus:ring-[#294b3a]/10"
             />
 
             <select
               value={type}
               onChange={(e) => setType(e.target.value)}
-              className="rounded-xl border border-[#e5eae3] bg-[#fafbf9] px-4 py-3 text-sm text-[#56645a] outline-none transition focus:border-[#294b3a]"
+              className="min-w-0 w-full rounded-xl border border-[#e5eae3] bg-[#fafbf9] px-4 py-3 text-sm text-[#56645a] outline-none transition focus:border-[#294b3a]"
             >
               <option value="all">All Types</option>
               <option value="income">Income</option>
@@ -237,7 +236,7 @@ function Transactions() {
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="rounded-xl border border-[#e5eae3] bg-[#fafbf9] px-4 py-3 text-sm text-[#56645a] outline-none transition focus:border-[#294b3a]"
+              className="min-w-0 w-full rounded-xl border border-[#e5eae3] bg-[#fafbf9] px-4 py-3 text-sm text-[#56645a] outline-none transition focus:border-[#294b3a]"
             >
               <option value="all">All Categories</option>
 
@@ -251,23 +250,36 @@ function Transactions() {
             <button
               type="button"
               onClick={clearFilters}
-              className="rounded-xl border border-[#e5eae3] px-4 py-3 text-sm font-semibold text-[#56645a] transition hover:bg-[#f0f2ed] hover:text-[#294b3a]"
+              className="w-full rounded-xl border border-[#e5eae3] px-4 py-3 text-sm font-semibold text-[#56645a] transition hover:bg-[#f0f2ed] hover:text-[#294b3a]"
             >
               Clear Filters
             </button>
           </div>
 
           {/* Transactions Table */}
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[212.5] text-left">
+          <div className="w-full max-w-full overflow-x-auto overscroll-x-contain">
+            <table className="w-full min-w-[850px] text-left">
               <thead className="bg-[#fafbf9]">
                 <tr className="border-b border-[#edf0eb] text-[11px] font-semibold uppercase tracking-wider text-[#929b92]">
-                  <th className="px-6 py-4">Transaction</th>
-                  <th className="px-6 py-4">Category</th>
-                  <th className="px-6 py-4">Date</th>
-                  <th className="px-6 py-4">Type</th>
-                  <th className="px-6 py-4 text-right">Amount</th>
-                  <th className="px-6 py-4 text-center">Actions</th>
+                  <th className="whitespace-nowrap px-5 py-4 sm:px-6">
+                    Transaction
+                  </th>
+
+                  <th className="whitespace-nowrap px-5 py-4 sm:px-6">
+                    Category
+                  </th>
+
+                  <th className="whitespace-nowrap px-5 py-4 sm:px-6">Date</th>
+
+                  <th className="whitespace-nowrap px-5 py-4 sm:px-6">Type</th>
+
+                  <th className="whitespace-nowrap px-5 py-4 text-right sm:px-6">
+                    Amount
+                  </th>
+
+                  <th className="whitespace-nowrap px-5 py-4 text-center sm:px-6">
+                    Actions
+                  </th>
                 </tr>
               </thead>
 
@@ -309,23 +321,23 @@ function Transactions() {
                       key={transaction._id}
                       className="border-b border-[#edf0eb] transition hover:bg-[#fafbf9]"
                     >
-                      <td className="px-6 py-4">
-                        <p className="text-sm font-semibold text-[#29352c]">
+                      <td className="max-w-[260px] px-5 py-4 sm:px-6">
+                        <p className="truncate text-sm font-semibold text-[#29352c]">
                           {transaction.title}
                         </p>
 
-                        <p className="mt-1 text-xs text-[#929b92]">
+                        <p className="mt-1 truncate text-xs text-[#929b92]">
                           {transaction.description || "No description"}
                         </p>
                       </td>
 
-                      <td className="px-6 py-4">
+                      <td className="whitespace-nowrap px-5 py-4 sm:px-6">
                         <span className="rounded-lg bg-[#f0f2ed] px-3 py-1.5 text-xs font-medium text-[#56645a]">
                           {transaction.category.name}
                         </span>
                       </td>
 
-                      <td className="px-6 py-4 text-sm text-[#778078]">
+                      <td className="whitespace-nowrap px-5 py-4 text-sm text-[#778078] sm:px-6">
                         {new Date(transaction.date).toLocaleDateString(
                           "en-IN",
                           {
@@ -336,7 +348,7 @@ function Transactions() {
                         )}
                       </td>
 
-                      <td className="px-6 py-4">
+                      <td className="whitespace-nowrap px-5 py-4 sm:px-6">
                         <span
                           className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
                             transaction.type === "income" ?
@@ -349,7 +361,7 @@ function Transactions() {
                       </td>
 
                       <td
-                        className={`px-6 py-4 text-right text-sm font-bold ${
+                        className={`whitespace-nowrap px-5 py-4 text-right text-sm font-bold sm:px-6 ${
                           transaction.type === "income" ?
                             "text-[#398052]"
                           : "text-[#cf7654]"
@@ -360,7 +372,7 @@ function Transactions() {
                       </td>
 
                       {/* Edit and Delete Actions */}
-                      <td className="px-6 py-4">
+                      <td className="whitespace-nowrap px-5 py-4 sm:px-6">
                         <div className="flex items-center justify-center gap-2">
                           <button
                             type="button"
@@ -387,7 +399,7 @@ function Transactions() {
           </div>
 
           {/* Table Footer */}
-          <div className="flex items-center justify-between border-t border-[#edf0eb] px-5 py-4 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#edf0eb] px-4 py-4 sm:px-6">
             <p className="text-xs text-[#929b92]">
               Showing {transactions.length} transactions
             </p>

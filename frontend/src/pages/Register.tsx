@@ -2,22 +2,28 @@ import { useContext, useState } from "react";
 import apiRequest from "../services/api";
 import { useNavigate } from "react-router";
 import AuthContext from "../context/authContext";
+
 function Register() {
   const [name, setName] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [message, setMessage] = useState<string | null>(null);
   const [registerLoading, setRegisterLoading] = useState<boolean>(false);
+
   const navigate = useNavigate();
   const context = useContext(AuthContext);
+
   if (!context) {
     throw new Error("Context not found");
   }
+
   const { getMe } = context;
+
   async function UserRegister(): Promise<void> {
     try {
       setRegisterLoading(true);
       setMessage(null);
+
       const data = await apiRequest("/auth/register", "POST", {
         name,
         email,
@@ -26,7 +32,6 @@ function Register() {
 
       setMessage(data.message);
       await getMe();
-      // Navigate User to dashboard
       navigate("/dashboard");
     } catch (err) {
       if (err instanceof Error) {
@@ -40,24 +45,26 @@ function Register() {
   }
 
   return (
-    <div className="min-h-dvh flex items-center justify-center bg-slate-50 px-4 py-6">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-8">
+    <div className="flex min-h-dvh w-full items-center justify-center bg-slate-50 px-4 py-6 sm:px-6">
+      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-lg sm:p-8">
         {/* Logo and heading */}
-        <div className="text-center mb-8">
-          <div className="w-14 h-14 bg-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <span className="text-white text-2xl font-bold">S</span>
+        <div className="mb-7 text-center sm:mb-8">
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-600 sm:h-14 sm:w-14">
+            <span className="text-2xl font-bold text-white">S</span>
           </div>
 
-          <h1 className="text-2xl font-bold text-slate-900">Create Account</h1>
+          <h1 className="text-xl font-bold text-slate-900 sm:text-2xl">
+            Create Account
+          </h1>
 
-          <p className="text-slate-500 mt-2 text-sm">
+          <p className="mt-2 text-sm leading-relaxed text-slate-500">
             Start managing your finances with SpendWise AI
           </p>
         </div>
 
         {/* Register form */}
         <form
-          className="space-y-5"
+          className="space-y-4 sm:space-y-5"
           onSubmit={(e) => {
             e.preventDefault();
             UserRegister();
@@ -65,7 +72,7 @@ function Register() {
         >
           {/* Name */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">
+            <label className="mb-2 block text-sm font-medium text-slate-700">
               Full Name
             </label>
 
@@ -75,13 +82,13 @@ function Register() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
-              className="w-full px-4 py-3 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+              className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-3 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500 sm:px-4 sm:text-base"
             />
           </div>
 
           {/* Email */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">
+            <label className="mb-2 block text-sm font-medium text-slate-700">
               Email Address
             </label>
 
@@ -91,13 +98,13 @@ function Register() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full px-4 py-3 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+              className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-3 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500 sm:px-4 sm:text-base"
             />
           </div>
 
           {/* Password */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">
+            <label className="mb-2 block text-sm font-medium text-slate-700">
               Password
             </label>
 
@@ -107,18 +114,20 @@ function Register() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="w-full px-4 py-3 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+              className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-3 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500 sm:px-4 sm:text-base"
             />
           </div>
 
           {message && (
-            <p className="text-sm text-center text-red-600">{message}</p>
+            <p className="break-words text-center text-sm text-red-600">
+              {message}
+            </p>
           )}
 
           <button
             type="submit"
             disabled={registerLoading}
-            className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-semibold py-3 rounded-lg transition duration-200"
+            className="w-full rounded-lg bg-indigo-600 py-3 text-sm font-semibold text-white transition duration-200 hover:bg-indigo-700 disabled:opacity-50 sm:text-base"
           >
             {registerLoading ? "Creating Account..." : "Create Account"}
           </button>

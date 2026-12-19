@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { SubmitEvent } from "react";
+import type { FormEvent } from "react";
 
 import type { TransactionI } from "../types/transaction";
 import type { CategoryI } from "../types/category";
@@ -56,15 +56,20 @@ function EditTransactionModal({
   // Show only categories matching the selected type
   const filteredCategories = categories.filter((item) => item.type === type);
 
+  function handleClose() {
+    if (submitting) return;
+    onClose();
+  }
+
   function handleTypeChange(value: TransactionType) {
     setType(value);
     setCategory("");
   }
 
-  async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    if (!transaction) return;
+    if (!transaction || submitting) return;
 
     try {
       setError(null);
@@ -95,28 +100,28 @@ function EditTransactionModal({
   }
 
   const inputClass =
-    "w-full rounded-xl border border-[#e5eae3] bg-[#fafbf9] px-4 py-3 text-sm text-[#29352c] outline-none transition placeholder:text-[#a1aaa2] focus:border-[#294b3a] focus:ring-2 focus:ring-[#294b3a]/10";
+    "w-full min-w-0 rounded-xl border border-[#e5eae3] bg-[#fafbf9] px-3 py-3 text-sm text-[#29352c] outline-none transition placeholder:text-[#a1aaa2] focus:border-[#294b3a] focus:ring-2 focus:ring-[#294b3a]/10 sm:px-4";
 
   const labelClass = "mb-2 block text-sm font-semibold text-[#39463c]";
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#17251d]/50 p-4 backdrop-blur-sm"
-      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#17251d]/50 p-3 backdrop-blur-sm sm:p-4"
+      onClick={handleClose}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="edit-transaction-title"
-        className="max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#e9ede7] bg-white shadow-2xl"
+        className="flex max-h-[calc(100dvh-1.5rem)] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-[#e9ede7] bg-white shadow-2xl sm:max-h-[90dvh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="flex items-center justify-between border-b border-[#edf0eb] px-6 py-5">
-          <div>
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#edf0eb] px-4 py-4 sm:px-6 sm:py-5">
+          <div className="min-w-0">
             <h2
               id="edit-transaction-title"
-              className="text-xl font-bold tracking-tight text-[#202c25]"
+              className="text-lg font-bold tracking-tight text-[#202c25] sm:text-xl"
             >
               Edit Transaction
             </h2>
@@ -128,19 +133,23 @@ function EditTransactionModal({
 
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
+            disabled={submitting}
             aria-label="Close modal"
-            className="flex h-9 w-9 items-center justify-center rounded-xl text-xl text-[#89938b] transition hover:bg-[#f0f2ed] hover:text-[#29352c]"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xl text-[#89938b] transition hover:bg-[#f0f2ed] hover:text-[#29352c] disabled:opacity-50"
           >
             ×
           </button>
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="p-6">
-          <div className="space-y-5">
+        <form
+          onSubmit={handleSubmit}
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6"
+        >
+          <div className="space-y-4 sm:space-y-5">
             {/* Title */}
-            <div>
+            <div className="min-w-0">
               <label htmlFor="edit-title" className={labelClass}>
                 Transaction Title
               </label>
@@ -156,8 +165,8 @@ function EditTransactionModal({
             </div>
 
             {/* Amount and Type */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
+            <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="min-w-0">
                 <label htmlFor="edit-amount" className={labelClass}>
                   Amount (₹)
                 </label>
@@ -174,7 +183,7 @@ function EditTransactionModal({
                 />
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <label htmlFor="edit-type" className={labelClass}>
                   Transaction Type
                 </label>
@@ -194,8 +203,8 @@ function EditTransactionModal({
             </div>
 
             {/* Category and Date */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
+            <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="min-w-0">
                 <label htmlFor="edit-category" className={labelClass}>
                   Category
                 </label>
@@ -215,9 +224,15 @@ function EditTransactionModal({
                     </option>
                   ))}
                 </select>
+
+                {filteredCategories.length === 0 && (
+                  <p className="mt-2 text-xs leading-5 text-[#cf7654]">
+                    No {type} categories available. Create a category first.
+                  </p>
+                )}
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <label htmlFor="edit-date" className={labelClass}>
                   Date
                 </label>
@@ -234,7 +249,7 @@ function EditTransactionModal({
             </div>
 
             {/* Description */}
-            <div>
+            <div className="min-w-0">
               <label htmlFor="edit-description" className={labelClass}>
                 Description
                 <span className="ml-2 text-xs font-normal text-[#929b92]">
@@ -255,18 +270,18 @@ function EditTransactionModal({
 
           {/* Error */}
           {error && (
-            <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
+            <p className="mt-4 break-words rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
               {error}
             </p>
           )}
 
           {/* Actions */}
-          <div className="mt-7 flex flex-col-reverse gap-3 border-t border-[#edf0eb] pt-5 sm:flex-row sm:justify-end">
+          <div className="mt-6 flex flex-col-reverse gap-3 border-t border-[#edf0eb] pt-5 sm:mt-7 sm:flex-row sm:justify-end">
             <button
               type="button"
-              onClick={onClose}
+              onClick={handleClose}
               disabled={submitting}
-              className="rounded-xl border border-[#e5eae3] px-5 py-3 text-sm font-semibold text-[#56645a] transition hover:bg-[#f0f2ed] disabled:opacity-50"
+              className="w-full rounded-xl border border-[#e5eae3] px-5 py-3 text-sm font-semibold text-[#56645a] transition hover:bg-[#f0f2ed] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
             >
               Cancel
             </button>
@@ -274,7 +289,7 @@ function EditTransactionModal({
             <button
               type="submit"
               disabled={submitting || filteredCategories.length === 0}
-              className="rounded-xl bg-[#294b3a] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#203c2e] disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full rounded-xl bg-[#294b3a] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#203c2e] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
             >
               {submitting ? "Updating..." : "Save Changes"}
             </button>

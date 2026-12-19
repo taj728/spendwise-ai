@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { SubmitEvent } from "react";
+import type { FormEvent } from "react";
 
 export interface CreateGoalDataI {
   title: string;
@@ -35,8 +35,17 @@ function AddGoalModal({
     }
   }, [isOpen]);
 
-  async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
+  // Close modal
+  function handleClose() {
+    if (submitting) return;
+    onClose();
+  }
+
+  // Submit form
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+
+    if (submitting) return;
 
     try {
       setError(null);
@@ -60,28 +69,28 @@ function AddGoalModal({
   if (!isOpen) return null;
 
   const inputClass =
-    "w-full rounded-xl border border-[#e5eae3] bg-[#fafbf9] px-4 py-3 text-sm text-[#29352c] outline-none transition placeholder:text-[#a1aaa2] focus:border-[#294b3a] focus:ring-2 focus:ring-[#294b3a]/10";
+    "w-full min-w-0 rounded-xl border border-[#e5eae3] bg-[#fafbf9] px-3 py-3 text-sm text-[#29352c] outline-none transition placeholder:text-[#a1aaa2] focus:border-[#294b3a] focus:ring-2 focus:ring-[#294b3a]/10 sm:px-4";
 
   const labelClass = "mb-2 block text-sm font-semibold text-[#39463c]";
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#17251d]/50 p-4 backdrop-blur-sm"
-      onClick={() => !submitting && onClose()}
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#17251d]/50 p-3 backdrop-blur-sm sm:p-4"
+      onClick={handleClose}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="add-goal-title"
-        className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#e9ede7] bg-white shadow-2xl"
+        className="flex max-h-[calc(100dvh-1.5rem)] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-[#e9ede7] bg-white shadow-2xl sm:max-h-[90dvh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="flex items-center justify-between border-b border-[#edf0eb] px-6 py-5">
-          <div>
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#edf0eb] px-4 py-4 sm:px-6 sm:py-5">
+          <div className="min-w-0">
             <h2
               id="add-goal-title"
-              className="text-xl font-bold text-[#202c25]"
+              className="text-lg font-bold text-[#202c25] sm:text-xl"
             >
               Create Savings Goal
             </h2>
@@ -93,20 +102,23 @@ function AddGoalModal({
 
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             disabled={submitting}
             aria-label="Close modal"
-            className="flex h-9 w-9 items-center justify-center rounded-xl text-xl text-[#89938b] transition hover:bg-[#f0f2ed] disabled:opacity-50"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xl text-[#89938b] transition hover:bg-[#f0f2ed] disabled:cursor-not-allowed disabled:opacity-50"
           >
             ×
           </button>
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="p-6">
-          <div className="space-y-5">
+        <form
+          onSubmit={handleSubmit}
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6"
+        >
+          <div className="space-y-4 sm:space-y-5">
             {/* Goal Title */}
-            <div>
+            <div className="min-w-0">
               <label htmlFor="goal-title" className={labelClass}>
                 Goal Name
               </label>
@@ -123,7 +135,7 @@ function AddGoalModal({
             </div>
 
             {/* Target Amount */}
-            <div>
+            <div className="min-w-0">
               <label htmlFor="goal-target" className={labelClass}>
                 Target Amount (₹)
               </label>
@@ -142,7 +154,7 @@ function AddGoalModal({
             </div>
 
             {/* Deadline */}
-            <div>
+            <div className="min-w-0">
               <label htmlFor="goal-deadline" className={labelClass}>
                 Target Deadline
               </label>
@@ -160,18 +172,18 @@ function AddGoalModal({
 
           {/* Error */}
           {error && (
-            <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
+            <p className="mt-4 break-words rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
               {error}
             </p>
           )}
 
           {/* Actions */}
-          <div className="mt-7 flex flex-col-reverse gap-3 border-t border-[#edf0eb] pt-5 sm:flex-row sm:justify-end">
+          <div className="mt-6 flex flex-col-reverse gap-3 border-t border-[#edf0eb] pt-5 sm:mt-7 sm:flex-row sm:justify-end">
             <button
               type="button"
-              onClick={onClose}
+              onClick={handleClose}
               disabled={submitting}
-              className="rounded-xl border border-[#e5eae3] px-5 py-3 text-sm font-semibold text-[#56645a] transition hover:bg-[#f0f2ed] disabled:opacity-50"
+              className="w-full rounded-xl border border-[#e5eae3] px-5 py-3 text-sm font-semibold text-[#56645a] transition hover:bg-[#f0f2ed] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
             >
               Cancel
             </button>
@@ -184,7 +196,7 @@ function AddGoalModal({
                 Number(targetAmount) <= 0 ||
                 !deadline
               }
-              className="rounded-xl bg-[#294b3a] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#203c2e] disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full rounded-xl bg-[#294b3a] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#203c2e] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
             >
               {submitting ? "Creating..." : "Create Goal"}
             </button>

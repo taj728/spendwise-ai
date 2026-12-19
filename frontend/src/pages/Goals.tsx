@@ -163,15 +163,15 @@ function Goals() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f7f8f5] md:flex">
+    <div className="flex min-h-screen w-full flex-col bg-[#f7f8f5] lg:flex-row">
       <Sidebar />
 
-      <main className="min-w-0 flex-1 px-5 py-7 sm:px-8 lg:px-10 lg:py-9">
+      <main className="w-full min-w-0 flex-1 px-4 py-5 sm:px-6 sm:py-7 lg:px-10 lg:py-9">
         <Header />
 
         {/* Page Heading */}
-        <section className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <div>
+        <section className="mb-6 flex flex-col justify-between gap-4 sm:mb-8 sm:flex-row sm:items-center">
+          <div className="min-w-0">
             <p className="text-xs font-semibold tracking-[0.15em] text-[#89938b]">
               FINANCIAL PLANNING
             </p>
@@ -188,7 +188,7 @@ function Goals() {
           <button
             type="button"
             onClick={openAddModal}
-            className="flex items-center justify-center gap-2 rounded-xl bg-[#294b3a] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#203c2e]"
+            className="flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#294b3a] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#203c2e] sm:w-fit"
           >
             <span className="text-lg leading-none">+</span>
             Create Goal
@@ -201,14 +201,16 @@ function Goals() {
             <p className="text-sm text-[#929b92]">Loading savings goals...</p>
           </div>
         : error ?
-          <div className="rounded-2xl border border-red-100 bg-white p-8 text-center">
-            <p className="text-sm font-medium text-red-500">{error}</p>
+          <div className="rounded-2xl border border-red-100 bg-white p-6 text-center sm:p-8">
+            <p className="break-words text-sm font-medium text-red-500">
+              {error}
+            </p>
           </div>
         : <>
             {/* Summary Cards */}
-            <section className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <section className="mb-6 grid min-w-0 grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:mb-8 sm:gap-4 xl:grid-cols-4">
               {/* Total Goals */}
-              <div className="rounded-2xl border border-[#e9ede7] bg-white p-5">
+              <div className="min-w-0 rounded-2xl border border-[#e9ede7] bg-white p-4 sm:p-5">
                 <p className="text-sm font-medium text-[#89938b]">
                   Total Goals
                 </p>
@@ -223,12 +225,12 @@ function Goals() {
               </div>
 
               {/* Total Target */}
-              <div className="rounded-2xl border border-[#e9ede7] bg-white p-5">
+              <div className="min-w-0 rounded-2xl border border-[#e9ede7] bg-white p-4 sm:p-5">
                 <p className="text-sm font-medium text-[#89938b]">
                   Total Target
                 </p>
 
-                <h2 className="mt-4 text-2xl font-bold text-[#29352c]">
+                <h2 className="mt-4 break-words text-xl font-bold text-[#29352c] sm:text-2xl">
                   {formatCurrency(totalTarget)}
                 </h2>
 
@@ -238,12 +240,12 @@ function Goals() {
               </div>
 
               {/* Total Saved */}
-              <div className="rounded-2xl border border-[#e9ede7] bg-white p-5">
+              <div className="min-w-0 rounded-2xl border border-[#e9ede7] bg-white p-4 sm:p-5">
                 <p className="text-sm font-medium text-[#89938b]">
                   Total Saved
                 </p>
 
-                <h2 className="mt-4 text-2xl font-bold text-[#398052]">
+                <h2 className="mt-4 break-words text-xl font-bold text-[#398052] sm:text-2xl">
                   {formatCurrency(totalSaved)}
                 </h2>
 
@@ -253,7 +255,7 @@ function Goals() {
               </div>
 
               {/* Completed Goals */}
-              <div className="rounded-2xl border border-[#e9ede7] bg-white p-5">
+              <div className="min-w-0 rounded-2xl border border-[#e9ede7] bg-white p-4 sm:p-5">
                 <p className="text-sm font-medium text-[#89938b]">
                   Completed Goals
                 </p>
@@ -269,10 +271,10 @@ function Goals() {
             </section>
 
             {/* Goals Section */}
-            <section className="overflow-hidden rounded-2xl border border-[#e9ede7] bg-white">
+            <section className="min-w-0 overflow-hidden rounded-2xl border border-[#e9ede7] bg-white">
               {/* Section Header */}
-              <div className="flex flex-col justify-between gap-4 border-b border-[#edf0eb] px-5 py-5 sm:flex-row sm:items-center sm:px-6">
-                <div>
+              <div className="flex flex-col justify-between gap-3 border-b border-[#edf0eb] px-4 py-4 sm:flex-row sm:items-center sm:px-6 sm:py-5">
+                <div className="min-w-0">
                   <h2 className="font-semibold text-[#29352c]">
                     Your Savings Goals
                   </h2>
@@ -282,13 +284,13 @@ function Goals() {
                   </p>
                 </div>
 
-                <span className="w-fit rounded-full bg-[#eaf0e9] px-3 py-1 text-xs font-semibold text-[#294b3a]">
+                <span className="w-fit shrink-0 rounded-full bg-[#eaf0e9] px-3 py-1 text-xs font-semibold text-[#294b3a]">
                   {filteredGoals.length} Goals
                 </span>
               </div>
 
               {/* Status Filter */}
-              <div className="border-b border-[#edf0eb] p-5">
+              <div className="border-b border-[#edf0eb] p-4 sm:p-5">
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
@@ -301,7 +303,7 @@ function Goals() {
               </div>
 
               {/* Goals List */}
-              <div className="grid grid-cols-1 gap-4 p-5 lg:grid-cols-2">
+              <div className="grid min-w-0 grid-cols-1 gap-4 p-4 sm:p-5 lg:grid-cols-2">
                 {filteredGoals.length === 0 ?
                   <div className="col-span-full flex min-h-64 flex-col items-center justify-center text-center">
                     <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#eaf0e9] text-3xl text-[#294b3a]">
@@ -334,17 +336,17 @@ function Goals() {
                     return (
                       <div
                         key={goal._id}
-                        className="rounded-2xl border border-[#e9ede7] p-5 transition duration-200 hover:border-[#d7e1d5] hover:shadow-sm"
+                        className="min-w-0 rounded-2xl border border-[#e9ede7] p-4 transition duration-200 hover:border-[#d7e1d5] hover:shadow-sm sm:p-5"
                       >
                         {/* Goal Heading */}
-                        <div className="flex items-start justify-between gap-3">
-                          <div className="flex min-w-0 items-center gap-3">
-                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#eaf0e9] text-lg font-semibold text-[#294b3a]">
+                        <div className="flex min-w-0 items-start justify-between gap-2 sm:gap-3">
+                          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#eaf0e9] text-lg font-semibold text-[#294b3a] sm:h-11 sm:w-11">
                               {goal.title.charAt(0).toUpperCase()}
                             </div>
 
                             <div className="min-w-0">
-                              <h3 className="truncate font-semibold text-[#29352c]">
+                              <h3 className="break-words text-sm font-semibold text-[#29352c] sm:text-base">
                                 {goal.title}
                               </h3>
 
@@ -367,7 +369,7 @@ function Goals() {
                             <button
                               type="button"
                               onClick={() => openEditModal(goal)}
-                              className="rounded-lg px-3 py-2 text-xs font-semibold text-[#294b3a] transition hover:bg-[#eaf0e9]"
+                              className="rounded-lg px-2 py-2 text-xs font-semibold text-[#294b3a] transition hover:bg-[#eaf0e9] sm:px-3"
                             >
                               Edit
                             </button>
@@ -375,7 +377,7 @@ function Goals() {
                             <button
                               type="button"
                               onClick={() => setDeletingGoal(goal)}
-                              className="rounded-lg px-3 py-2 text-xs font-semibold text-red-500 transition hover:bg-red-50"
+                              className="rounded-lg px-2 py-2 text-xs font-semibold text-red-500 transition hover:bg-red-50 sm:px-3"
                             >
                               Delete
                             </button>
@@ -383,23 +385,23 @@ function Goals() {
                         </div>
 
                         {/* Amount Details */}
-                        <div className="mt-6 flex items-end justify-between gap-3">
-                          <div>
+                        <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-6">
+                          <div className="min-w-0">
                             <p className="text-xs text-[#929b92]">
                               Amount Saved
                             </p>
 
-                            <p className="mt-1 text-xl font-bold text-[#29352c]">
+                            <p className="mt-1 break-words text-lg font-bold text-[#29352c] sm:text-xl">
                               {formatCurrency(goal.currentAmount)}
                             </p>
                           </div>
 
-                          <div className="text-right">
+                          <div className="min-w-0 text-right">
                             <p className="text-xs text-[#929b92]">
                               Target Amount
                             </p>
 
-                            <p className="mt-1 text-sm font-semibold text-[#56645a]">
+                            <p className="mt-1 break-words text-sm font-semibold text-[#56645a] sm:text-base">
                               {formatCurrency(goal.targetAmount)}
                             </p>
                           </div>
@@ -407,13 +409,13 @@ function Goals() {
 
                         {/* Progress Bar */}
                         <div className="mt-5">
-                          <div className="mb-2 flex items-center justify-between">
+                          <div className="mb-2 flex items-center justify-between gap-2">
                             <span className="text-xs font-semibold text-[#778078]">
                               {percentage.toFixed(1)}% completed
                             </span>
 
                             <span
-                              className={`text-xs font-semibold ${
+                              className={`shrink-0 text-xs font-semibold ${
                                 isCompleted ? "text-[#398052]" : (
                                   "text-[#cf7654]"
                                 )
@@ -434,14 +436,14 @@ function Goals() {
                         </div>
 
                         {/* Remaining Amount */}
-                        <div className="mt-4 flex items-center justify-between border-t border-[#edf0eb] pt-4">
+                        <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#edf0eb] pt-4">
                           <span className="text-xs text-[#929b92]">
                             {isCompleted ?
                               "Target achieved"
                             : "Amount remaining"}
                           </span>
 
-                          <span className="text-sm font-bold text-[#398052]">
+                          <span className="text-right text-sm font-bold text-[#398052]">
                             {isCompleted ?
                               "Goal completed"
                             : formatCurrency(remaining)}
@@ -454,7 +456,7 @@ function Goals() {
               </div>
 
               {/* Footer */}
-              <div className="border-t border-[#edf0eb] px-5 py-4 sm:px-6">
+              <div className="border-t border-[#edf0eb] px-4 py-4 sm:px-6">
                 <p className="text-xs text-[#929b92]">
                   Showing {filteredGoals.length} goals
                 </p>

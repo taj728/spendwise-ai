@@ -1,7 +1,16 @@
+
 import { useEffect, useState } from "react";
-import { PieChart, Pie, Tooltip, ResponsiveContainer, Legend } from "recharts";
+
+import {
+  PieChart,
+  Pie,
+  Tooltip,
+  ResponsiveContainer,
+  Legend,
+} from "recharts";
 
 import apiRequest from "../services/api";
+
 import type {
   CategoryAnalyticsI,
   CategoryAnalyticsResponseI,
@@ -50,19 +59,28 @@ function SpendingBreakdown() {
   }));
 
   return (
-    <div className="rounded-2xl border border-[#e9ede7] bg-white p-5 sm:p-6">
+    <div className="w-full min-w-0 overflow-hidden rounded-2xl border border-[#e9ede7] bg-white p-4 sm:p-6">
+      {/* Heading */}
       <div className="mb-5">
-        <h2 className="font-semibold text-[#29352c]">Spending Breakdown</h2>
+        <h2 className="font-semibold text-[#29352c]">
+          Spending Breakdown
+        </h2>
 
-        <p className="mt-1 text-xs text-[#929b92]">Expenses by category</p>
+        <p className="mt-1 text-xs text-[#929b92]">
+          Expenses by category
+        </p>
       </div>
 
-      {loading ?
-        <div className="flex h-64 items-center justify-center">
-          <p className="text-sm text-[#929b92]">Loading spending data...</p>
+      {/* Loading State */}
+      {loading ? (
+        <div className="flex h-[280px] items-center justify-center">
+          <p className="text-sm text-[#929b92]">
+            Loading spending data...
+          </p>
         </div>
-      : chartData.length === 0 ?
-        <div className="flex h-64 flex-col items-center justify-center text-center">
+      ) : chartData.length === 0 ? (
+        /* Empty State */
+        <div className="flex h-[280px] flex-col items-center justify-center text-center">
           <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#f9ece7] text-2xl text-[#cf7654]">
             ◉
           </div>
@@ -75,44 +93,61 @@ function SpendingBreakdown() {
             Your category-wise spending will appear here.
           </p>
         </div>
-      : <ResponsiveContainer width="100%" height={260}>
-          <PieChart>
-            <Pie
-              data={chartData}
-              dataKey="totalExpenses"
-              nameKey="categoryName"
-              cx="50%"
-              cy="50%"
-              outerRadius={85}
-              innerRadius={48}
-              paddingAngle={3}
-              stroke="none"
-            />
-
-            <Tooltip
-              formatter={(value) => [
-                `₹${Number(value).toLocaleString("en-IN")}`,
-                "Expenses",
-              ]}
-              contentStyle={{
-                borderRadius: "12px",
-                border: "1px solid #e9ede7",
-                fontSize: "12px",
+      ) : (
+        /* Responsive Pie Chart */
+        <div className="h-[280px] w-full min-w-0 sm:h-[320px]">
+          <ResponsiveContainer width="100%" height="100%" minWidth={0}>
+            <PieChart
+              margin={{
+                top: 5,
+                right: 5,
+                bottom: 5,
+                left: 5,
               }}
-            />
+            >
+              <Pie
+                data={chartData}
+                dataKey="totalExpenses"
+                nameKey="categoryName"
+                cx="50%"
+                cy="43%"
+                outerRadius="65%"
+                innerRadius="40%"
+                paddingAngle={3}
+                stroke="none"
+              />
 
-            <Legend
-              position="bottom"
-              iconType="circle"
-              iconSize={8}
-              wrapperStyle={{
-                fontSize: "11px",
-                paddingTop: "12px",
-              }}
-            />
-          </PieChart>
-        </ResponsiveContainer>
-      }
+              <Tooltip
+                formatter={(value) => [
+                  `₹${Number(value).toLocaleString("en-IN")}`,
+                  "Expenses",
+                ]}
+                contentStyle={{
+                  borderRadius: "12px",
+                  border: "1px solid #e9ede7",
+                  fontSize: "12px",
+                  maxWidth: "200px",
+                }}
+              />
+
+              <Legend
+                verticalAlign="bottom"
+                align="center"
+                layout="horizontal"
+                iconType="circle"
+                iconSize={8}
+                wrapperStyle={{
+                  fontSize: "11px",
+                  paddingTop: "8px",
+                  width: "100%",
+                  lineHeight: "24px",
+                  whiteSpace: "normal",
+                }}
+              />
+            </PieChart>
+          </ResponsiveContainer>
+        </div>
+      )}
     </div>
   );
 }

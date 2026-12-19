@@ -58,6 +58,8 @@ function Budgets() {
           apiRequest("/categories"),
           apiRequest("/transactions"),
         ]);
+        console.log("Budget response:", budgetData);
+        console.log("First budget:", (budgetData as any).budgets[0]);
 
         const budgetResponse = budgetData as {
           budgets: BudgetI[];
@@ -70,6 +72,7 @@ function Budgets() {
         const transactionResponse = transactionData as {
           transactions: TransactionI[];
         };
+
         setBudgets(budgetResponse.budgets);
         setCategories(categoryResponse.categories);
         setTransactions(transactionResponse.transactions);
@@ -179,15 +182,15 @@ function Budgets() {
     `₹${amount.toLocaleString("en-IN")}`;
 
   return (
-    <div className="min-h-screen bg-[#f7f8f5] md:flex">
+    <div className="flex min-h-screen w-full flex-col bg-[#f7f8f5] lg:flex-row">
       <Sidebar />
 
-      <main className="min-w-0 flex-1 px-5 py-7 sm:px-8 lg:px-10 lg:py-9">
+      <main className="w-full min-w-0 flex-1 px-4 py-5 sm:px-6 sm:py-7 lg:px-10 lg:py-9">
         <Header />
 
         {/* Page Heading */}
-        <section className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <div>
+        <section className="mb-6 flex flex-col justify-between gap-4 sm:mb-8 sm:flex-row sm:items-center">
+          <div className="min-w-0">
             <p className="text-xs font-semibold tracking-[0.15em] text-[#89938b]">
               MONEY MANAGEMENT
             </p>
@@ -204,7 +207,7 @@ function Budgets() {
           <button
             type="button"
             onClick={openAddModal}
-            className="flex items-center justify-center gap-2 rounded-xl bg-[#294b3a] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#203c2e]"
+            className="flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#294b3a] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#203c2e] sm:w-fit"
           >
             <span className="text-lg leading-none">+</span>
             Create Budget
@@ -217,18 +220,21 @@ function Budgets() {
             <p className="text-sm text-[#929b92]">Loading budgets...</p>
           </div>
         : error ?
-          <div className="rounded-2xl border border-red-100 bg-white p-8 text-center">
-            <p className="text-sm font-medium text-red-500">{error}</p>
+          <div className="rounded-2xl border border-red-100 bg-white p-6 text-center sm:p-8">
+            <p className="break-words text-sm font-medium text-red-500">
+              {error}
+            </p>
           </div>
         : <>
             {/* Summary Cards */}
-            <section className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              <div className="rounded-2xl border border-[#e9ede7] bg-white p-5">
+            <section className="mb-6 grid min-w-0 grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:mb-8 sm:gap-4 xl:grid-cols-3">
+              {/* Total Budget */}
+              <div className="min-w-0 rounded-2xl border border-[#e9ede7] bg-white p-4 sm:p-5">
                 <p className="text-sm font-medium text-[#89938b]">
                   Total Budget
                 </p>
 
-                <h2 className="mt-4 text-2xl font-bold text-[#29352c]">
+                <h2 className="mt-4 break-words text-xl font-bold text-[#29352c] sm:text-2xl">
                   {formatCurrency(totalBudget)}
                 </h2>
 
@@ -237,12 +243,13 @@ function Budgets() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-[#e9ede7] bg-white p-5">
+              {/* Total Spent */}
+              <div className="min-w-0 rounded-2xl border border-[#e9ede7] bg-white p-4 sm:p-5">
                 <p className="text-sm font-medium text-[#89938b]">
                   Total Spent
                 </p>
 
-                <h2 className="mt-4 text-2xl font-bold text-[#cf7654]">
+                <h2 className="mt-4 break-words text-xl font-bold text-[#cf7654] sm:text-2xl">
                   {formatCurrency(totalSpent)}
                 </h2>
 
@@ -251,13 +258,14 @@ function Budgets() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-[#e9ede7] bg-white p-5">
+              {/* Remaining Budget */}
+              <div className="min-w-0 rounded-2xl border border-[#e9ede7] bg-white p-4 sm:p-5 min-[380px]:col-span-2 xl:col-span-1">
                 <p className="text-sm font-medium text-[#89938b]">
                   Remaining Budget
                 </p>
 
                 <h2
-                  className={`mt-4 text-2xl font-bold ${
+                  className={`mt-4 break-words text-xl font-bold sm:text-2xl ${
                     remainingBudget < 0 ? "text-red-500" : "text-[#398052]"
                   }`}
                 >
@@ -271,10 +279,10 @@ function Budgets() {
             </section>
 
             {/* Budget Filters and List */}
-            <section className="overflow-hidden rounded-2xl border border-[#e9ede7] bg-white">
+            <section className="min-w-0 overflow-hidden rounded-2xl border border-[#e9ede7] bg-white">
               {/* Section Header */}
-              <div className="flex flex-col justify-between gap-4 border-b border-[#edf0eb] px-5 py-5 sm:flex-row sm:items-center sm:px-6">
-                <div>
+              <div className="flex flex-col justify-between gap-3 border-b border-[#edf0eb] px-4 py-4 sm:flex-row sm:items-center sm:px-6 sm:py-5">
+                <div className="min-w-0">
                   <h2 className="font-semibold text-[#29352c]">Your Budgets</h2>
 
                   <p className="mt-1 text-xs text-[#929b92]">
@@ -282,17 +290,17 @@ function Budgets() {
                   </p>
                 </div>
 
-                <span className="w-fit rounded-full bg-[#eaf0e9] px-3 py-1 text-xs font-semibold text-[#294b3a]">
+                <span className="w-fit shrink-0 rounded-full bg-[#eaf0e9] px-3 py-1 text-xs font-semibold text-[#294b3a]">
                   {filteredBudgets.length} Budgets
                 </span>
               </div>
 
               {/* Filters */}
-              <div className="grid grid-cols-1 gap-3 border-b border-[#edf0eb] p-5 sm:grid-cols-2">
+              <div className="grid min-w-0 grid-cols-1 gap-3 border-b border-[#edf0eb] p-4 sm:grid-cols-2 sm:p-5">
                 <select
                   value={monthFilter}
                   onChange={(e) => setMonthFilter(e.target.value)}
-                  className="rounded-xl border border-[#e5eae3] bg-[#fafbf9] px-4 py-3 text-sm text-[#56645a] outline-none transition focus:border-[#294b3a]"
+                  className="w-full min-w-0 rounded-xl border border-[#e5eae3] bg-[#fafbf9] px-4 py-3 text-sm text-[#56645a] outline-none transition focus:border-[#294b3a]"
                 >
                   <option value="all">All Months</option>
 
@@ -306,7 +314,7 @@ function Budgets() {
                 <select
                   value={yearFilter}
                   onChange={(e) => setYearFilter(e.target.value)}
-                  className="rounded-xl border border-[#e5eae3] bg-[#fafbf9] px-4 py-3 text-sm text-[#56645a] outline-none transition focus:border-[#294b3a]"
+                  className="w-full min-w-0 rounded-xl border border-[#e5eae3] bg-[#fafbf9] px-4 py-3 text-sm text-[#56645a] outline-none transition focus:border-[#294b3a]"
                 >
                   <option value="all">All Years</option>
 
@@ -319,7 +327,7 @@ function Budgets() {
               </div>
 
               {/* Budget Cards */}
-              <div className="grid grid-cols-1 gap-4 p-5 lg:grid-cols-2">
+              <div className="grid min-w-0 grid-cols-1 gap-4 p-4 sm:p-5 lg:grid-cols-2">
                 {filteredBudgets.length === 0 ?
                   <div className="col-span-full flex min-h-64 flex-col items-center justify-center text-center">
                     <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#f0f2ed] text-3xl text-[#718074]">
@@ -338,28 +346,29 @@ function Budgets() {
                     const spent = getBudgetSpent(budget);
                     const remaining = budget.amount - spent;
 
-                    const percentage = Math.min(
-                      (spent / budget.amount) * 100,
-                      100,
-                    );
+                    const percentage =
+                      budget.amount > 0 ? (spent / budget.amount) * 100 : 0;
+
+                    const progressWidth = Math.min(percentage, 100);
 
                     const overBudget = spent > budget.amount;
 
                     return (
                       <div
                         key={budget._id}
-                        className="rounded-2xl border border-[#e9ede7] p-5 transition duration-200 hover:border-[#d7e1d5] hover:shadow-sm"
+                        className="min-w-0 rounded-2xl border border-[#e9ede7] p-4 transition duration-200 hover:border-[#d7e1d5] hover:shadow-sm sm:p-5"
                       >
                         {/* Budget Heading */}
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex min-w-0 items-center gap-3">
-                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#eaf0e9] text-lg font-semibold text-[#294b3a]">
-                              {budget.category?.name?.charAt(0).toUpperCase()}
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#eaf0e9] text-lg font-semibold text-[#294b3a] sm:h-11 sm:w-11">
+                              {budget.category?.name?.charAt(0).toUpperCase() ||
+                                "B"}
                             </div>
 
                             <div className="min-w-0">
                               <h3 className="truncate font-semibold text-[#29352c]">
-                                {budget.category.name}
+                                {budget.category?.name || "Unknown Category"}
                               </h3>
 
                               <p className="mt-1 text-xs text-[#929b92]">
@@ -378,23 +387,23 @@ function Budgets() {
                         </div>
 
                         {/* Amount Details */}
-                        <div className="mt-6 flex items-end justify-between gap-3">
-                          <div>
+                        <div className="mt-6 grid grid-cols-2 gap-3">
+                          <div className="min-w-0">
                             <p className="text-xs text-[#929b92]">
                               Amount Spent
                             </p>
 
-                            <p className="mt-1 text-xl font-bold text-[#29352c]">
+                            <p className="mt-1 break-words text-lg font-bold text-[#29352c] sm:text-xl">
                               {formatCurrency(spent)}
                             </p>
                           </div>
 
-                          <div className="text-right">
+                          <div className="min-w-0 text-right">
                             <p className="text-xs text-[#929b92]">
                               Budget Limit
                             </p>
 
-                            <p className="mt-1 text-sm font-semibold text-[#56645a]">
+                            <p className="mt-1 break-words text-sm font-semibold text-[#56645a] sm:text-base">
                               {formatCurrency(budget.amount)}
                             </p>
                           </div>
@@ -402,13 +411,13 @@ function Budgets() {
 
                         {/* Progress Bar */}
                         <div className="mt-5">
-                          <div className="mb-2 flex items-center justify-between">
+                          <div className="mb-2 flex items-center justify-between gap-2">
                             <span className="text-xs font-semibold text-[#778078]">
-                              {((spent / budget.amount) * 100).toFixed(1)}% used
+                              {percentage.toFixed(1)}% used
                             </span>
 
                             <span
-                              className={`text-xs font-semibold ${
+                              className={`shrink-0 text-xs font-semibold ${
                                 overBudget ? "text-red-500" : "text-[#398052]"
                               }`}
                             >
@@ -421,19 +430,19 @@ function Budgets() {
                               className={`h-full rounded-full transition-all duration-500 ${
                                 overBudget ? "bg-red-500" : "bg-[#398052]"
                               }`}
-                              style={{ width: `${percentage}%` }}
+                              style={{ width: `${progressWidth}%` }}
                             />
                           </div>
                         </div>
 
                         {/* Remaining Amount */}
-                        <div className="mt-4 flex items-center justify-between border-t border-[#edf0eb] pt-4">
+                        <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#edf0eb] pt-4">
                           <span className="text-xs text-[#929b92]">
                             {overBudget ? "Exceeded by" : "Remaining"}
                           </span>
 
                           <span
-                            className={`text-sm font-bold ${
+                            className={`text-right text-sm font-bold ${
                               overBudget ? "text-red-500" : "text-[#398052]"
                             }`}
                           >
@@ -447,7 +456,7 @@ function Budgets() {
               </div>
 
               {/* Footer */}
-              <div className="border-t border-[#edf0eb] px-5 py-4 sm:px-6">
+              <div className="border-t border-[#edf0eb] px-4 py-4 sm:px-6">
                 <p className="text-xs text-[#929b92]">
                   Showing {filteredBudgets.length} budgets
                 </p>

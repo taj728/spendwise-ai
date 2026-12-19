@@ -83,7 +83,7 @@ function Chatbot() {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#294b3a] text-2xl text-white shadow-lg transition hover:scale-105 hover:bg-[#203c2e] sm:bottom-6 sm:right-6"
+          className="fixed bottom-4 right-4 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-[#294b3a] text-2xl text-white shadow-lg transition hover:scale-105 hover:bg-[#203c2e] sm:bottom-6 sm:right-6"
           aria-label="Open SpendWise AI chatbot"
         >
           ✦
