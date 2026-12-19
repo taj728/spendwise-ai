@@ -1,0 +1,21 @@
+# Environment files
+/backend/.env
+/backend/.env.*
+/frontend/.env
+/frontend/.env.*
+
+# Dependencies
+**/node_modules/
+
+# Build files
+**/dist/
+**/build/
+
+# Vite
+**/.vite/
+
+# Logs
+*.log
+
+# Deployment
+.vercel/git check-ignore -v --no-index backend/.env frontend/.env backend/node_modules/
