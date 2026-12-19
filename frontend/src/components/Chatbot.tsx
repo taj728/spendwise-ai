@@ -1,42 +1,21 @@
 import { useEffect, useRef, useState } from "react";
-import type { Dispatch, FormEvent, SetStateAction } from "react";
-
-import apiRequest from "../services/api";
-
-import type { ChatMessageI, ChatHistoryResponseI } from "../types/chat";
+import type { FormEvent } from "react";
 
 import ReactMarkdown from "react-markdown";
 
+import { getAIChatHistory, sendAIMessage } from "../services/ai";
+
+import type { ChatMessageI } from "../types/chat";
+
 // Fetch previous chat messages
-async function fetchChatHistory(
-  setMessages: Dispatch<SetStateAction<ChatMessageI[]>>,
-  setChatLoading: Dispatch<SetStateAction<boolean>>,
-  setChatError: Dispatch<SetStateAction<string | null>>,
-): Promise<void> {
-  try {
-    setChatLoading(true);
-    setChatError(null);
-
-    const data = (await apiRequest("/ai/chat")) as ChatHistoryResponseI;
-
-    setMessages(data.messages);
-  } catch (err) {
-    if (err instanceof Error) {
-      setChatError(err.message);
-    } else {
-      setChatError("Failed to load chat history");
-    }
-  } finally {
-    setChatLoading(false);
-  }
-}
-
 function Chatbot() {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [input, setInput] = useState<string>("");
   const [messages, setMessages] = useState<ChatMessageI[]>([]);
 
-  const [chatLoading, setChatLoading] = useState<boolean>(false);
+  const [isFetchingHistory, setIsFetchingHistory] = useState<boolean>(false);
+  const [isSendingMessage, setIsSendingMessage] = useState<boolean>(false);
+
   const [chatError, setChatError] = useState<string | null>(null);
 
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
@@ -49,22 +28,41 @@ function Chatbot() {
         block: "end",
       });
     }
-  }, [messages, isOpen]);
+  }, [messages, isOpen, isSendingMessage]);
 
   // Fetch history when chatbot opens
   useEffect(() => {
-    if (isOpen) {
-      fetchChatHistory(setMessages, setChatLoading, setChatError);
+    if (!isOpen) return;
+
+    async function fetchChatHistory() {
+      try {
+        setIsFetchingHistory(true);
+        setChatError(null);
+
+        const data = await getAIChatHistory();
+
+        setMessages(data.messages);
+      } catch (err) {
+        if (err instanceof Error) {
+          setChatError(err.message);
+        } else {
+          setChatError("Failed to load chat history");
+        }
+      } finally {
+        setIsFetchingHistory(false);
+      }
     }
+
+    fetchChatHistory();
   }, [isOpen]);
 
   // Send message
-  function handleSendMessage(e: FormEvent<HTMLFormElement>) {
+  async function handleSendMessage(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     const trimmedMessage = input.trim();
 
-    if (!trimmedMessage) return;
+    if (!trimmedMessage || isSendingMessage || isFetchingHistory) return;
 
     const newMessage: ChatMessageI = {
       role: "user",
@@ -74,6 +72,28 @@ function Chatbot() {
 
     setMessages((prev) => [...prev, newMessage]);
     setInput("");
+    setIsSendingMessage(true);
+    setChatError(null);
+
+    try {
+      const data = await sendAIMessage(trimmedMessage);
+
+      const aiMessage: ChatMessageI = {
+        role: "assistant",
+        content: data.reply,
+        createdAt: new Date().toISOString(),
+      };
+
+      setMessages((prev) => [...prev, aiMessage]);
+    } catch (err) {
+      if (err instanceof Error) {
+        setChatError(err.message);
+      } else {
+        setChatError("Failed to generate AI response");
+      }
+    } finally {
+      setIsSendingMessage(false);
+    }
   }
 
   return (
@@ -123,17 +143,13 @@ function Chatbot() {
 
           {/* Messages Area */}
           <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto bg-[#f7f8f5] p-3 sm:p-4">
-            {chatLoading ?
+            {isFetchingHistory ?
               <div className="flex flex-1 items-center justify-center">
                 <p className="text-sm text-[#929b92]">
                   Loading conversation...
                 </p>
               </div>
-            : chatError ?
-              <div className="flex flex-1 items-center justify-center text-center">
-                <p className="text-sm text-red-500">{chatError}</p>
-              </div>
-            : messages.length === 0 ?
+            : messages.length === 0 && !chatError ?
               <div className="flex flex-1 flex-col items-center justify-center text-center">
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eaf0e9] text-2xl text-[#294b3a]">
                   ✦
@@ -171,6 +187,20 @@ function Chatbot() {
               ))
             }
 
+            {/* AI Thinking Indicator */}
+            {isSendingMessage && (
+              <div className="flex justify-start">
+                <div className="rounded-2xl rounded-bl-sm border border-[#e9ede7] bg-white px-4 py-3 text-sm text-[#929b92]">
+                  AI is thinking...
+                </div>
+              </div>
+            )}
+
+            {/* Error Message */}
+            {chatError && (
+              <p className="text-center text-sm text-red-500">{chatError}</p>
+            )}
+
             {/* Scroll Target */}
             <div ref={messagesEndRef} />
           </div>
@@ -185,12 +215,13 @@ function Chatbot() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask something..."
-              className="min-w-0 flex-1 rounded-xl border border-[#e5eae3] bg-[#fafbf9] px-3 py-3 text-sm text-[#29352c] outline-none transition placeholder:text-[#a0a89f] focus:border-[#294b3a] sm:px-4"
+              disabled={isSendingMessage || isFetchingHistory}
+              className="min-w-0 flex-1 rounded-xl border border-[#e5eae3] bg-[#fafbf9] px-3 py-3 text-sm text-[#29352c] outline-none transition placeholder:text-[#a0a89f] focus:border-[#294b3a] disabled:opacity-60 sm:px-4"
             />
 
             <button
               type="submit"
-              disabled={!input.trim()}
+              disabled={!input.trim() || isSendingMessage || isFetchingHistory}
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#294b3a] text-lg text-white transition hover:bg-[#203c2e] disabled:cursor-not-allowed disabled:opacity-40"
               aria-label="Send message"
             >
