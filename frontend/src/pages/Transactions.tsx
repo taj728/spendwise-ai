@@ -45,6 +45,17 @@ function Transactions() {
   // Refresh transaction list
   const [refreshKey, setRefreshKey] = useState<number>(0);
 
+  // Reduce time between each call using debouncing
+  const [debouncedKeyword, setDebouncedKeyword] = useState<string>("");
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedKeyword(keyword);
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, [keyword]);
+
   // Fetch categories
   useEffect(() => {
     async function fetchCategories() {
@@ -75,10 +86,9 @@ function Transactions() {
 
         const params = new URLSearchParams();
 
-        if (keyword.trim()) {
-          params.append("keyword", keyword.trim());
+        if (debouncedKeyword.trim()) {
+          params.append("keyword", debouncedKeyword.trim());
         }
-
         if (type !== "all") {
           params.append("type", type);
         }
@@ -88,7 +98,6 @@ function Transactions() {
         }
 
         const queryString = params.toString();
-
         const endpoint =
           queryString ? `/transactions?${queryString}` : "/transactions";
 
@@ -110,7 +119,7 @@ function Transactions() {
     }
 
     fetchTransactions();
-  }, [keyword, type, category, refreshKey]);
+  }, [debouncedKeyword, type, category, refreshKey]);
 
   // Create transaction
   async function handleAddTransaction(
