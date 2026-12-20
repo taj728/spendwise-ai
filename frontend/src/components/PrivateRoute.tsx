@@ -3,6 +3,7 @@ import AuthContext from "../context/authContext";
 import { Navigate } from "react-router";
 import { Outlet } from "react-router";
 import Chatbot from "./Chatbot";
+import LoadingScreen from "./LoadingScreen";
 
 function PrivateRoute() {
   const context = useContext(AuthContext);
@@ -11,12 +12,7 @@ function PrivateRoute() {
   }
   const { user, loading } = context;
   if (loading === true) {
-    return (
-      <div className="flex min-h-screen w-full items-center justify-center bg-black text-white">
-        <p className="text-xl font-semibold">Loading...</p>
-      </div>
-    );
-    // Redirect Unauthenticate Users
+    return <LoadingScreen />;
   } else if (user === null) {
     return <Navigate to="/login" replace></Navigate>;
     // Allow the autheticated Users

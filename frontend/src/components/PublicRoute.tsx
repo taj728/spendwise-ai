@@ -2,6 +2,7 @@ import AuthContext from "../context/authContext.ts";
 import { useContext } from "react";
 import { Navigate } from "react-router";
 import { Outlet } from "react-router";
+import LoadingScreen from "./LoadingScreen.tsx";
 function PublicRoutes() {
   const contextData = useContext(AuthContext);
   if (!contextData) {
@@ -11,11 +12,7 @@ function PublicRoutes() {
 
   // Wait until authentication check is complete
   if (loading === true) {
-    return (
-      <div className="flex min-h-screen w-full items-center justify-center bg-black text-white">
-        <p className="text-xl font-semibold">Loading...</p>
-      </div>
-    );
+    return <LoadingScreen />;
   }
 
   // Redirect authenticated users to dashboard
