@@ -103,7 +103,7 @@ function Chatbot() {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-4 right-4 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-[#294b3a] text-2xl text-white shadow-lg transition hover:scale-105 hover:bg-[#203c2e] sm:bottom-6 sm:right-6"
+          className="fixed bottom-4 right-4 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-[#294b3a]  cursor-pointer text-2xl text-white shadow-lg transition hover:scale-105 hover:bg-[#203c2e] sm:bottom-6 sm:right-6"
           aria-label="Open SpendWise AI chatbot"
         >
           ✦
@@ -134,7 +134,7 @@ function Chatbot() {
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="ml-2 shrink-0 rounded-lg px-2 py-1 text-2xl leading-none text-white/80 transition hover:bg-white/10 hover:text-white"
+              className="ml-2 shrink-0 rounded-lg px-2 py-1 text-2xl leading-none cursor-pointer text-white/80 transition hover:bg-white/10 hover:text-white"
               aria-label="Close chatbot"
             >
               &times;

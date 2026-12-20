@@ -198,7 +198,7 @@ function Transactions() {
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#294b3a] px-5 py-3 text-sm font-semibold text-white shadow-sm transition duration-200 hover:bg-[#203c2e] sm:w-fit"
+            className="flex cursor-pointer w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#294b3a] px-5 py-3 text-sm font-semibold text-white shadow-sm transition duration-200 hover:bg-[#203c2e] sm:w-fit"
           >
             <span className="text-lg leading-none">+</span>
             Add Transaction
@@ -386,7 +386,7 @@ function Transactions() {
                           <button
                             type="button"
                             onClick={() => setEditingTransaction(transaction)}
-                            className="rounded-lg px-3 py-2 text-xs font-semibold text-[#294b3a] transition hover:bg-[#eaf0e9]"
+                            className="rounded-lg cursor-pointer px-3 py-2 text-xs font-semibold text-[#294b3a] transition hover:bg-[#eaf0e9]"
                           >
                             Edit
                           </button>
@@ -394,7 +394,7 @@ function Transactions() {
                           <button
                             type="button"
                             onClick={() => setDeletingTransaction(transaction)}
-                            className="rounded-lg px-3 py-2 text-xs font-semibold text-red-500 transition hover:bg-red-50"
+                            className="rounded-lg px-3 py-2 text-xs font-semibold text-red-500 transition hover:bg-red-50 cursor-pointer"
                           >
                             Delete
                           </button>

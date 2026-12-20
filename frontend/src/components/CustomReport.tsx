@@ -68,7 +68,7 @@ function CustomReport({
         <button
           type="submit"
           disabled={loading || !startDate || !endDate || startDate > endDate}
-          className="w-full rounded-xl bg-[#294b3a] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#203c2e] disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-full rounded-xl cursor-pointer bg-[#294b3a] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#203c2e] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {loading ? "Generating..." : "Generate Report"}
         </button>

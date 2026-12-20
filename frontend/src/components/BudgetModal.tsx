@@ -240,7 +240,7 @@ function BudgetModal({
               type="button"
               onClick={onClose}
               disabled={submitting}
-              className="rounded-xl border border-[#e5eae3] px-5 py-3 text-sm font-semibold text-[#56645a] transition hover:bg-[#f0f2ed] disabled:opacity-50"
+              className="rounded-xl cursor-pointer border border-[#e5eae3] px-5 py-3 text-sm font-semibold text-[#56645a] transition hover:bg-[#f0f2ed] disabled:opacity-50"
             >
               Cancel
             </button>
@@ -258,7 +258,7 @@ function BudgetModal({
                 Number(month) < 1 ||
                 Number(month) > 12
               }
-              className="rounded-xl bg-[#294b3a] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#203c2e] disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-xl cursor-pointer bg-[#294b3a] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#203c2e] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting ?
                 "Saving..."

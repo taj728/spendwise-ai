@@ -119,7 +119,7 @@ function AddTransactionModal({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#edf0eb] px-4 py-4 sm:px-6 sm:py-5">
+        <div className="flex cursor-pointer shrink-0 items-center justify-between gap-3 border-b border-[#edf0eb] px-4 py-4 sm:px-6 sm:py-5 ">
           <div className="min-w-0">
             <h2
               id="transaction-modal-title"
@@ -138,7 +138,7 @@ function AddTransactionModal({
             onClick={handleClose}
             disabled={submitting}
             aria-label="Close modal"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xl text-[#89938b] transition hover:bg-[#f0f2ed] hover:text-[#29352c] disabled:opacity-50"
+            className="flex cursor-pointer h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xl text-[#89938b] transition hover:bg-[#f0f2ed] hover:text-[#29352c] disabled:opacity-50"
           >
             ×
           </button>
@@ -285,7 +285,7 @@ function AddTransactionModal({
               type="button"
               onClick={handleClose}
               disabled={submitting}
-              className="w-full rounded-xl border border-[#e5eae3] px-5 py-3 text-sm font-semibold text-[#56645a] transition hover:bg-[#f0f2ed] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+              className="w-full cursor-pointer rounded-xl border border-[#e5eae3] px-5 py-3 text-sm font-semibold text-[#56645a] transition hover:bg-[#f0f2ed] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
             >
               Cancel
             </button>
@@ -293,7 +293,7 @@ function AddTransactionModal({
             <button
               type="submit"
               disabled={submitting || filteredCategories.length === 0}
-              className="w-full rounded-xl bg-[#294b3a] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#203c2e] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+              className="w-full cursor-pointer rounded-xl bg-[#294b3a] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#203c2e] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
             >
               {submitting ? "Adding..." : "Add Transaction"}
             </button>

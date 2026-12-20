@@ -232,7 +232,7 @@ function Sidebar() {
 
       {/* Sidebar Drawer */}
       <aside
-        className={`fixed inset-y-0 right-0 z-50 flex h-dvh w-72 shrink-0 flex-col border-l overflow-y-auto border-[#e8ece6] bg-[#fbfcf9] px-5 py-6 transition-transform duration-300 ease-in-out lg:sticky lg:left-auto lg:right-auto lg:top-0 lg:h-screen lg:translate-x-0 lg:border-l-0 lg:border-r lg:px-5 lg:py-8 ${
+        className={`fixed inset-y-0 right-0 z-50 flex h-dvh w-72 shrink-0 flex-col border-l overflow-y-auto border-[#e8ece6] bg-[#fbfcf9] px-5 py-5 transition-transform duration-300 ease-in-out lg:sticky lg:left-auto lg:right-auto lg:top-0 lg:h-screen lg:translate-x-0 lg:border-l-0 lg:border-r lg:px-5 lg:py-8 ${
           menuOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -354,9 +354,9 @@ function Sidebar() {
             </p>
           </div>
 
-          <p className="mt-5 text-[9px] font-semibold tracking-[0.13em] text-[#a1aaa2]">
+          {/* <p className="mt-5 text-[9px] font-semibold tracking-[0.13em] text-[#a1aaa2]">
             SPENDWISE AI · PERSONAL FINANCE
-          </p>
+          </p> */}
         </div>
       </aside>
     </>

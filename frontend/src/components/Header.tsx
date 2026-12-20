@@ -74,7 +74,7 @@ function Header() {
           type="button"
           onClick={handleLogout}
           disabled={logoutLoading}
-          className="ml-3 rounded-xl border border-[#e9ede7] px-4 py-2.5 text-sm font-semibold text-[#526057] transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50"
+          className="ml-3 rounded-xl border cursor-pointer border-[#e9ede7] px-4 py-2.5 text-sm font-semibold text-[#526057] transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {logoutLoading ? "Logging out..." : "Logout"}
         </button>

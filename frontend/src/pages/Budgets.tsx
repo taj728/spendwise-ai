@@ -207,7 +207,7 @@ function Budgets() {
           <button
             type="button"
             onClick={openAddModal}
-            className="flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#294b3a] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#203c2e] sm:w-fit"
+            className="flex cursor-pointer w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#294b3a] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#203c2e] sm:w-fit"
           >
             <span className="text-lg leading-none">+</span>
             Create Budget
@@ -380,7 +380,7 @@ function Budgets() {
                           <button
                             type="button"
                             onClick={() => openEditModal(budget)}
-                            className="shrink-0 rounded-lg px-3 py-2 text-xs font-semibold text-[#294b3a] transition hover:bg-[#eaf0e9]"
+                            className="shrink-0 cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold text-[#294b3a] transition hover:bg-[#eaf0e9]"
                           >
                             Edit
                           </button>

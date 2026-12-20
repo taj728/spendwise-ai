@@ -121,7 +121,7 @@ function Reports() {
                 setReport(null);
                 setError(null);
               }}
-              className={`min-w-0 flex-1 rounded-xl px-2 py-3 text-xs font-semibold transition sm:px-4 sm:text-sm ${
+              className={`min-w-0 flex-1  cursor-pointer rounded-xl px-2 py-3 text-xs font-semibold transition sm:px-4 sm:text-sm ${
                 reportMode === "monthly" ?
                   "bg-[#eaf0e9] text-[#294b3a]"
                 : "text-[#89938b] hover:bg-[#fafbf9]"
@@ -137,7 +137,7 @@ function Reports() {
                 setReport(null);
                 setError(null);
               }}
-              className={`min-w-0 flex-1 rounded-xl px-2 py-3 text-xs font-semibold transition sm:px-4 sm:text-sm ${
+              className={`min-w-0 flex-1 cursor-pointer rounded-xl px-2 py-3 text-xs font-semibold transition sm:px-4 sm:text-sm ${
                 reportMode === "custom" ?
                   "bg-[#eaf0e9] text-[#294b3a]"
                 : "text-[#89938b] hover:bg-[#fafbf9]"
