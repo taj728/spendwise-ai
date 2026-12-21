@@ -1,0 +1,24 @@
+$kind: http-request
+name: '10 Email normalization'
+method: POST
+url: '{{base_url}}/api/auth/login'
+order: 11000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "  LOGIN_TEST_USER@Example.com  ",
+      "password": "Password123!"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status is 200 (email trimmed and lowercased)', function () {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Message is "Login successful"', function () {
+        pm.expect(pm.response.json().message).to.eql('Login successful');
+      });

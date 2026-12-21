@@ -1,0 +1,24 @@
+$kind: http-request
+name: '05 Missing email'
+method: POST
+url: '{{base_url}}/api/auth/register'
+order: 6000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "No Email",
+      "password": "StrongPass123"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status is 400', function () {
+        pm.response.to.have.status(400);
+      });
+      pm.test('Message mentions email/strings', function () {
+        pm.expect(pm.response.json().message).to.match(/email/i);
+      });

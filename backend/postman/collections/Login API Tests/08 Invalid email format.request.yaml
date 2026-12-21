@@ -1,0 +1,24 @@
+$kind: http-request
+name: '08 Invalid email format'
+method: POST
+url: '{{base_url}}/api/auth/login'
+order: 9000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "not-an-email",
+      "password": "Password123!"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status is 400', function () {
+        pm.response.to.have.status(400);
+      });
+      pm.test('Message mentions valid email', function () {
+        pm.expect(pm.response.json().message).to.match(/email/i);
+      });

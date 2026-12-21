@@ -1,0 +1,23 @@
+$kind: http-request
+name: '05 Missing email'
+method: POST
+url: '{{base_url}}/api/auth/login'
+order: 6000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "password": "Password123!"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status is 400', function () {
+        pm.response.to.have.status(400);
+      });
+      pm.test('Response has a message', function () {
+        pm.expect(pm.response.json()).to.have.property('message');
+      });

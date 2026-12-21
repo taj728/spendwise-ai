@@ -1,0 +1,40 @@
+$kind: http-request
+name: '01 Valid login'
+method: POST
+url: '{{base_url}}/api/auth/login'
+order: 2000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "login_test_user@example.com",
+      "password": "Password123!"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status is 200', function () {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Message is "Login successful"', function () {
+        pm.expect(pm.response.json().message).to.eql('Login successful');
+      });
+      pm.test('Set-Cookie contains token cookie with HttpOnly', function () {
+        const setCookie = pm.response.headers.get('Set-Cookie');
+        pm.expect(setCookie, 'Set-Cookie header').to.be.a('string');
+        pm.expect(setCookie).to.match(/token=/);
+        pm.expect(setCookie).to.match(/HttpOnly/i);
+      });
+      pm.test('Cookie jar has token cookie', function () {
+        pm.expect(pm.cookies.has('token')).to.be.true;
+      });
+      pm.test('No password or token leaked in body', function () {
+        const text = pm.response.text();
+        const json = pm.response.json();
+        pm.expect(json).to.not.have.property('password');
+        pm.expect(json).to.not.have.property('token');
+        pm.expect(text).to.not.match(/password|eyJ[A-Za-z0-9_-]+\./i);
+      });

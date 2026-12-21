@@ -1,0 +1,20 @@
+$kind: http-request
+name: '15 Malformed JSON'
+method: POST
+url: '{{base_url}}/api/auth/register'
+order: 17000
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"name": "Bad Json", "email": "bad@example.com", "password": '
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status is 400 (not 500)', function () {
+        pm.response.to.have.status(400);
+      });
+      pm.test('Does not leak stack trace', function () {
+        pm.expect(pm.response.text()).to.not.match(/SyntaxError|at .*\.js|node_modules/);
+      });

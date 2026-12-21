@@ -1,0 +1,22 @@
+$kind: http-request
+name: '12a Email normalization - mixed case with spaces'
+method: POST
+url: '{{base_url}}/api/auth/register'
+order: 13000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Norm User",
+      "email": " TEST@Example.com ",
+      "password": "StrongPass123"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Accepted (200/201) or 409 if it already exists from a prior run', function () {
+        pm.expect([200, 201, 409]).to.include(pm.response.code);
+      });

@@ -1,0 +1,12 @@
+$kind: http-request
+name: '15 Wrong method GET'
+method: GET
+url: '{{base_url}}/api/auth/login'
+order: 16000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status is 404', function () {
+        pm.response.to.have.status(404);
+      });

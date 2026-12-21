@@ -1,0 +1,5 @@
+$kind: collection
+variables:
+  base_url: http://localhost:3000
+  wrong_password_message: ""
+  bruteforce_statuses: ""

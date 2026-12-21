@@ -1,0 +1,22 @@
+$kind: http-request
+name: '02a Duplicate email - first registration'
+method: POST
+url: '{{base_url}}/api/auth/register'
+order: 2000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Dup User",
+      "email": "dup_fixed_user@example.com",
+      "password": "StrongPass123"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('First registration returns 201/200 or 409 (already exists from a prior run)', function () {
+        pm.expect([200, 201, 409]).to.include(pm.response.code);
+      });

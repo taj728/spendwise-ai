@@ -1,0 +1,57 @@
+$kind: http-request
+name: '16 Brute-force rate limit check'
+method: POST
+url: '{{base_url}}/api/auth/login'
+order: 17000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "login_test_user@example.com",
+      "password": "WrongPassword999!"
+    }
+scripts:
+  - type: beforeRequest
+    language: text/javascript
+    code: |-
+      // Fire 10 rapid wrong-password attempts; this request itself is attempt #11.
+      const url = pm.variables.replaceIn('{{base_url}}/api/auth/login');
+      const attempts = 10;
+      const statuses = [];
+      let done = 0;
+      for (let i = 0; i < attempts; i++) {
+        pm.sendRequest({
+          url: url,
+          method: 'POST',
+          header: { 'Content-Type': 'application/json' },
+          body: {
+            mode: 'raw',
+            raw: JSON.stringify({ email: 'login_test_user@example.com', password: 'WrongPassword' + i })
+          }
+        }, function (err, res) {
+          statuses.push(err ? 'ERR' : res.code);
+          done++;
+          if (done === attempts) {
+            pm.collectionVariables.set('bruteforce_statuses', JSON.stringify(statuses));
+          }
+        });
+      }
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      const raw = pm.collectionVariables.get('bruteforce_statuses');
+      const statuses = raw ? JSON.parse(raw) : [];
+      statuses.push(pm.response.code);
+      const rateLimited = statuses.filter(function (s) { return s === 429; }).length;
+      console.log('Brute-force statuses: ' + statuses.join(', '));
+      console.log(rateLimited > 0
+        ? 'OBSERVATION: rate limiting detected (' + rateLimited + ' x 429)'
+        : 'OBSERVATION: NO rate limiting detected - all attempts returned ' + Array.from(new Set(statuses)).join('/'));
+      pm.test('Brute-force attempts completed without server errors (observation only)', function () {
+        pm.expect(statuses.filter(function (s) { return s >= 500 || s === 'ERR'; })).to.have.lengthOf(0);
+      });
+      pm.test('OBSERVATION: rate limiting (429) present? -> ' + (rateLimited > 0 ? 'YES' : 'NO (statuses: ' + statuses.join(',') + ')'), function () {
+        pm.expect(true).to.be.true;
+      });
